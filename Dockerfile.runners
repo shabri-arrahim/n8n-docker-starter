@@ -1,0 +1,12 @@
+FROM n8nio/runners:latest
+USER root
+# Uncomment to add external library
+RUN cd /opt/runners/task-runner-python && uv pip install requests
+# Copy config into image
+ADD n8n-task-runners.json /etc/n8n-task-runners.json
+
+# Make sure the runner user can read it
+RUN chown runner:runner /etc/n8n-task-runners.json \
+ && chmod 644 /etc/n8n-task-runners.json
+
+USER runner
